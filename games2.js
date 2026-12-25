@@ -75,9 +75,9 @@ const BURGER_KIND = {
   u: { name: '上のバンズ', w: 0.26, h: 0.1, k: 1, f: 1, m: 1, dh: 1, up: 1 }
 };
 const BURGER_PICKLE_LAG = 0.5;   // ピクルス2枚目が落ちはじめるまで(秒)
-const BURGER_SLIP = 0.6;         // すべる強さ(着地したずれの何倍、外へすべるか)
-const BURGER_SLIP_TOPPLE = 0.7;
-const BURGER_GROW = 1.12;        // 絵を何倍に大きく描いて、となりの具材と重ねるか  // すべりやすい具材のところは、これだけ崩れやすい
+const BURGER_SLIP = 0.25;        // (v=39で0.6から弱く) すべる強さ(着地したずれの何倍、外へすべるか)
+const BURGER_SLIP_TOPPLE = 0.9;  // すべりやすい具材のところは、崩れる限界がこの倍率になる(v=39で0.7から)
+const BURGER_GROW = 1.12;        // 絵を何倍に大きく描いて、となりの具材と重ねるか
 
 // 難しさの設定(ここを変えると難しさが変わる)
 function burgerCfg() {

@@ -808,12 +808,12 @@ function drawAngleResult(el, data, size) {
 GAMES.push(
   {
     id: 'hata', title: '旗揚げゲーム!!',
-    desc: '審判のお題どおりに旗を上げ下げしよう!<br>下の「赤」「白」ボタンを押している間=上げる、離す=下げる。<br>「〜ない」のひっかけは、一瞬でも動かしたらアウト。お題に出ていない旗も動かさない。<br>だんだん速くなる! お題は18こ(1こ1点)+連続正解ボーナス(4連続+2・8連続+3・12連続+3・18連続+4)。最高30点。',
+    desc: '審判のお題どおりに旗を上げ下げしよう!<br>下の「赤」「白」ボタンを押している間=上げる、離す=下げる。<br>「〜ない」のひっかけは、一瞬でも動かしたらアウト。お題に出ていない旗も動かさない。<br>だんだん速くなる! お題は24こ(1こ1点)+連続正解ボーナス(4連続+2・8・12・16連続+3・24連続+5)。最高40点。<br>一度もボタンを押さないと0点。',
     lowerBetter: false, miss: 0,
     isMiss: v => v <= 0,
     fmt: v => T('{n}点', { n: v }),
     play: playHata,
-    // リザルト用:18個の○×
+    // リザルト用:24個の○×
     result: drawHataResult
   },
   {
@@ -829,17 +829,18 @@ GAMES.push(
 /* --- 旗揚げゲーム!! --- */
 // 速さなどの数字。だんだん速くなる(はじめ → おわり)
 const hataCfg = {
-  parts: 18,                       // お題の部分の数(=最高18点。ボーナス込みで30点。v=32で15→18)
-  doubleMin: 6, doubleMax: 7,      // 2点のお題(赤と白)の数(v=32で4〜5→6〜7)
+  parts: 24,                       // お題の部分の数(=最高24点。ボーナス込みで40点。v=39で18→24)
+  doubleMin: 8, doubleMax: 9,      // 2点のお題(赤と白)の数(v=39で6〜7→8〜9)
   negChance: 0.3,                  // 「〜ない」のひっかけが出る確率
   trapChance: 0.85,               // 「〜ない」が、動かしたくなる向きになる確率
   changeChance: 0.8,               // 「上げて/下げて」で、旗を動かす必要があるお題になる確率(残りは、もうその状態)
-  charStart: 90, charEnd: 45,      // 1文字が出る間隔(ms)(v=32で106→54から速く)
-  graceStart: 800, graceEnd: 450,  // 最後の文字が出てから判定までの猶予(ms)(v=32で930→560から短く)
+  charStart: 75, charEnd: 38,      // 1文字が出る間隔(ms)(v=39で90→45から速く)
+  rhythmMin: 0.65, rhythmMax: 1.45, // 字の出る速さを、お題ごとに変える倍率(v=39。リズムで押せないように)
+  graceStart: 580, graceEnd: 320,  // 最後の文字が出てから判定までの猶予(ms)(v=39で800→450から短く)
   lead: 600,                       // 始まってから1文字目が出るまで(ms)
   maxTotal: 17200                  // 全体がこれより長くなったら、全部を少し速くする(ms)
 };
-const HATA_BONUS = { 4: 2, 8: 3, 12: 3, 18: 4 };   // 連続正解のボーナス(v=32。合計12)
+const HATA_BONUS = { 4: 2, 8: 3, 12: 3, 16: 3, 24: 5 };   // 連続正解のボーナス(v=39。合計16)
 
 // お題を作る。種が同じなら全員同じ
 // 部分 = { f: 'r'|'w'(旗), up: 上げ/下げ, neg: ひっかけ, text, ws: 始まり, we: 判定, q: 何問目, k: 何番目の部分 }
@@ -867,10 +868,11 @@ function hataMake(seed) {
     }
   });
   // 時間を決める
+  const rhythm = kinds.map(() => C.rhythmMin + rnd() * (C.rhythmMax - C.rhythmMin));   // お題ごとの、字の速さの倍率
   let t = C.lead;
   parts.forEach((p, k) => {
     const g = k / (parts.length - 1);
-    p.cms = C.charStart + (C.charEnd - C.charStart) * g;
+    p.cms = (C.charStart + (C.charEnd - C.charStart) * g) * rhythm[p.q];
     p.grace = C.graceStart + (C.graceEnd - C.graceStart) * g;
     p.ws = t; t += p.text.length * p.cms + p.grace; p.we = t;
   });
@@ -959,6 +961,7 @@ function playHata(stage, round, submit) {
     const arm = { r: 0, w: 0 };                              // 腕の角度(0=下、1=上)の見た目
     let cur = 0, startedK = -1, moved = { r: false, w: false }, start = { r: false, w: false };
     let shownQ = -1, done = false, iv = null, markT = -9, comboT = -9;
+    let pressed = false;                                     // 一度でもボタンを押したか(押さなければ0点)
     const oks = [];
 
     // 旗を動かす(ボタンの押す・離す)
@@ -966,7 +969,7 @@ function playHata(stage, round, submit) {
       if (done || flag[f] === v) return;
       const e = performance.now() - t0;
       advance(e);                                              // 時間が来た判定を先にすませる
-      flag[f] = v;
+      flag[f] = v; pressed = true;
       if (cur < parts.length && startedK === cur) moved[f] = true;
     };
     const btns = stage.querySelector('#btns');
@@ -989,7 +992,7 @@ function playHata(stage, round, submit) {
       if (done) return;
       done = true;
       const sc = hataScore(oks);
-      submit(sc.total, { p: sc.pts, b: sc.bonus, c: sc.best, m: oks.map(o => o ? 'o' : 'x').join('') });
+      submit(pressed ? sc.total : 0, { p: sc.pts, b: sc.bonus, c: sc.best, m: oks.map(o => o ? 'o' : 'x').join('') });
     };
 
     // 審判のお題の文字を出す
@@ -1093,7 +1096,7 @@ function rrectG(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// リザルト用:○×を2段に並べる(18個なら 9+9)
+// リザルト用:○×を2段に並べる(24個なら 12+12)
 function drawHataResult(el, data, size) {
   const { ctx, w, h: H } = wideCanvas(el, size, 3, 0.68);
   if (!data || typeof data.m !== 'string') return;

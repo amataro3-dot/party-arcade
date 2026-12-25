@@ -89,8 +89,8 @@ const I18N_GAMES = {
     ko: { title: '각도를 그려라!', desc: '가운데 점에서 드래그해서 목표 각도의 선을 그으세요!<br>회색 선과의 사이 각도로 판정.<br>손을 뗀 뒤 「결정!」으로 확정. 목표에 가까울수록 상위.' }
   },
   hata: {
-    en: { title: 'Flag Up, Flag Down!', desc: 'Raise and lower the flags just as the referee says!<br>Hold the “RED” / “WHITE” button = flag up, let go = flag down.<br>Watch for “… NOT!” at the end: move that flag even for a moment and it’s wrong. Don’t move a flag that isn’t called, either.<br>It gets faster! 18 calls (1 pt each) + streak bonus (4 in a row +2, 8 +3, 12 +3, 18 +4). Max 30 pts.' },
-    ko: { title: '깃발 올려 내려!', desc: '심판이 말하는 대로 깃발을 올리고 내리세요!<br>아래 「빨강」「하양」 버튼을 누르고 있으면 올리기, 떼면 내리기.<br>끝에 오는 「~지 마」 함정에서 잠깐이라도 움직이면 아웃. 불리지 않은 깃발도 움직이지 마세요.<br>점점 빨라져요! 지시는 18개(1개 1점) + 연속 정답 보너스(4연속 +2·8연속 +3·12연속 +3·18연속 +4). 최고 30점.' }
+    en: { title: 'Flag Up, Flag Down!', desc: 'Raise and lower the flags just as the referee says!<br>Hold the “RED” / “WHITE” button = flag up, let go = flag down.<br>Watch for “… NOT!” at the end: move that flag even for a moment and it’s wrong. Don’t move a flag that isn’t called, either.<br>It gets faster! 24 calls (1 pt each) + streak bonus (4 in a row +2; 8, 12, 16 +3; 24 +5). Max 40 pts.<br>Never press a button and you get 0.' },
+    ko: { title: '깃발 올려 내려!', desc: '심판이 말하는 대로 깃발을 올리고 내리세요!<br>아래 「빨강」「하양」 버튼을 누르고 있으면 올리기, 떼면 내리기.<br>끝에 오는 「~지 마」 함정에서 잠깐이라도 움직이면 아웃. 불리지 않은 깃발도 움직이지 마세요.<br>점점 빨라져요! 지시는 24개(1개 1점) + 연속 정답 보너스(4연속 +2·8·12·16연속 +3·24연속 +5). 최고 40점.<br>버튼을 한 번도 누르지 않으면 0점.' }
   },
   oddcolor: {
     en: { title: 'Spot the Odd Color!', desc: 'Find and tap the one square with a slightly different color!<br>How many can you find in 15 seconds?<br>A wrong tap means a 1-second pause.<br>More correct answers rank higher. 0 found = 0 points.' },
