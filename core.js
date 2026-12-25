@@ -72,7 +72,7 @@ function withEndShow(stage, fn) {
     if (stage) {
       stage.style.position = 'relative';
       const ov = document.createElement('div');
-      ov.style.cssText = 'position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(15,18,32,0.35);touch-action:none';
+      ov.style.cssText = 'position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(20,8,2,0.35);touch-action:none';
       ov.innerHTML = '<div style="font-size:56px;font-weight:800;color:#ffcc33;text-shadow:0 2px 12px #000">' + T('終了!') + '</div>';
       ov.addEventListener('pointerdown', ev => ev.preventDefault());   // 終わったあとの誤タップを止める
       stage.appendChild(ov);
@@ -105,7 +105,7 @@ function titleOk() {
 }
 function titleHtml(game) {
   if (!db) return '';
-  const note = titleOk() ? '' : '<div style="font-size:12px;color:#9aa3c7;margin-top:2px">' + T('ここではタイトルは取れません(アーケード・フルパーティで2人以上のときだけ)') + '</div>';
+  const note = titleOk() ? '' : '<div style="font-size:12px;color:#dcc7ac;margin-top:2px">' + T('ここではタイトルは取れません(アーケード・フルパーティで2人以上のときだけ)') + '</div>';
   const r = records[game.id];
   const body = r && typeof r.v === 'number'
     ? `<b style="color:#f2f4ff">${h(r.name || '???')}</b>(${h(recText(game, r))})`
@@ -160,7 +160,7 @@ function init() {
 
   // 見えない匿名ログイン。ログインのID(uid)を、そのままプレイヤーのID(pid)にする。
   // データベースのルールで「自分のデータしか書けない」をチェックするのに使う
-  setApp('<h1>🎮 PartyArcade</h1><div class="card center sub">' + T('接続中…') + '</div>');
+  setApp('<h1 class="logo">Party-Arcade</h1><div class="card center sub">' + T('接続中…') + '</div>');
   let started = false;
   const go = () => { if (started) return; started = true; localStorage.setItem('pid', pid); startup(); };
   try {
@@ -187,7 +187,7 @@ function startup() {
 /* ---------- ホーム ---------- */
 function renderHome(msg) {
   setApp(`
-    <h1>🎮 PartyArcade</h1>
+    <h1 class="logo">Party-Arcade</h1>
     ${langSwitchHtml()}
     <div class="card">
       <label>${T('なまえ')}</label>
@@ -207,7 +207,7 @@ function renderHome(msg) {
     </div>
     <div class="msg" id="msg">${h(msg || '')}</div>
     <div class="about"><h2>${T("Party-Arcade とは")}</h2><p>${T("最大8人で、15種類のミニゲームでポイントを競うパーティーゲームです。反射神経・感覚・記憶力と、ゲームごとに得意な人がちがうので、最後まで誰が勝つかわかりません。ひとりで練習もできます。")}</p><p><a href="${sitePath('/howto-party-arcade.html')}">${T('📖 遊び方を見る →')}</a></p></div>
-    <p class="center" style="font-size:13px;margin:4px 0"><a href="${sitePath('/')}" style="color:#9aa3c7">${T("Muddy's Games トップ")}</a> ・ <a href="${sitePath('/privacy.html')}" style="color:#9aa3c7">${T('プライバシーポリシー')}</a></p>`);
+    <p class="center" style="font-size:13px;margin:4px 0"><a href="${sitePath('/')}" style="color:#dcc7ac">${T("Muddy's Games トップ")}</a> ・ <a href="${sitePath('/privacy.html')}" style="color:#dcc7ac">${T('プライバシーポリシー')}</a></p>`);
   // 言語の切りかえ: 入力中のなまえは残したまま、画面を作り直す
   langSwitchInit(() => { const n = $('#name'); if (n) myName = n.value; renderHome(msg); });
   $('#create').onclick = createRoom;

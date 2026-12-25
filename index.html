@@ -7,15 +7,18 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#4E6A88">
+<meta name="theme-color" content="#2b1a10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Muddy's Games">
 <title>PartyArcade</title>
 <style>
-:root{--bg:#0f1220;--card:#1b2036;--card2:#262d4a;--text:#f2f4ff;--sub:#9aa3c7;--accent:#ffcc33;--ok:#35d07f;--ng:#ff5c6c;--blue:#4c8dff}
+/* 色: アメリカンバー風(木目とネオン)。サイトのトップ・COASTER CLASH・BJ RUSH と同じ仲間。ロゴは紫のネオン(トップのピンクと分ける) */
+:root{--bg:#2b1a10;--card:rgba(20,10,5,.72);--card2:rgba(255,206,140,.13);--text:#fdf3e6;--sub:#dcc7ac;--accent:#ffcc33;--ok:#4be08f;--ng:#ff7a80;--blue:#d24d31;--neon:#a64dff;--neon2:#4ff0ff;--amber:#ffb84d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+html,body{margin:0;min-height:100%;color:var(--text);font-family:"M PLUS Rounded 1c",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 input{user-select:text;-webkit-user-select:text}
 #app{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:12px;padding:16px;max-width:520px;margin:0 auto}
 h1{font-size:22px;margin:8px 0;text-align:center}
@@ -35,7 +38,7 @@ input:focus{border-color:var(--blue)}
 .plname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini{flex:none;padding:6px 10px;font-size:12px;font-weight:700;border:none;border-radius:8px;background:var(--card);color:var(--text)}
 .mini.ng{color:var(--ng)}
-.you{font-size:11px;color:var(--bg);background:var(--accent);border-radius:6px;padding:2px 6px;margin-left:4px}
+.you{font-size:11px;color:#2b1a10;background:var(--accent);border-radius:6px;padding:2px 6px;margin-left:4px}
 .top{display:flex;justify-content:space-between;color:var(--sub);font-size:14px}
 .stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;min-height:60vh}
 .big-num{font-size:72px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
@@ -101,6 +104,37 @@ input[type=checkbox]{width:24px;height:24px;padding:0;flex:none;accent-color:var
 .seg.lang button{padding:8px 4px;font-size:14px}
 /* 最初の画面の説明(2026-11-25) */
 .about{text-align:left;background:var(--card);border-radius:16px;padding:12px 14px;margin:4px 0 10px}.about h2{font-size:16px;margin:0 0 4px;color:var(--text)}.about p{margin:4px 0;font-size:14px;line-height:1.7;color:var(--sub)}.about a{color:var(--blue)}
+/* ===== 木目とネオン ===== */
+html{background:var(--bg)}
+body{font-weight:500;background-color:var(--bg);background-image:radial-gradient(ellipse 140% 520px at 50% 0,rgba(255,130,60,.22),transparent 70%),linear-gradient(90deg,rgba(0,0,0,.55),transparent 20%,transparent 80%,rgba(0,0,0,.55)),linear-gradient(rgba(20,8,2,.3),rgba(20,8,2,.3)),url("img/wood.webp?v=37");background-size:auto,auto,auto,900px 600px;background-repeat:no-repeat,repeat,repeat,repeat}
+/* ゲーム中は、線や字が見えるように木目をぐっと暗くする */
+html.playing body,body:has(#stage){background-image:linear-gradient(90deg,rgba(0,0,0,.45),transparent 25%,transparent 75%,rgba(0,0,0,.45)),linear-gradient(rgba(16,7,2,.84),rgba(16,7,2,.84)),url("img/wood.webp?v=37");background-size:auto,auto,900px 600px;background-repeat:repeat}
+h1{font-weight:800;color:#eaffff;text-shadow:0 0 3px #fff,0 0 10px var(--neon2),0 0 24px var(--neon2),0 2px 6px #000}
+h1.logo{margin:16px 0 8px;font-size:42px;line-height:1.05;letter-spacing:.01em;color:#fbf4ff;text-shadow:0 0 3px #fff,0 0 10px var(--neon),0 0 22px var(--neon),0 0 44px #7a1fff,0 2px 6px #0008;animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+@media(prefers-reduced-motion:reduce){h1.logo{animation:none}}
+.card,.about{border:1px solid rgba(255,184,77,.35)}
+.card>label:not(.chk),.card>div.sub:first-child{color:#eaffff;font-weight:700;text-shadow:0 0 8px var(--neon2)}
+input{background:#fffaf2;color:#2b1a10;border-color:#c9a04a}
+input:focus{border-color:var(--neon2)}
+button,input{font-family:inherit}
+h1,.bonus{text-wrap:balance}
+h1{word-break:keep-all;overflow-wrap:anywhere}
+.seg:not(.lang):not(.num) button{padding:12px 2px;font-size:13.5px;white-space:nowrap}
+.btn{background:linear-gradient(#d24d31,#b03a22);box-shadow:0 3px 0 #7a2412;font-weight:800}
+.btn.sub{background:#fffaf2;color:#b03a22;box-shadow:0 3px 0 #c9b391}
+.btn.ghost{background:rgba(20,10,5,.6);border:1.5px solid rgba(255,184,77,.5);color:var(--text);box-shadow:none}
+.roomid{color:#eaffff;line-height:1.1;margin-right:-8px;text-shadow:0 0 3px #fff,0 0 12px var(--neon2),0 0 26px var(--neon2)}
+.pl,.rk,.chk{border:1px solid rgba(255,184,77,.22)}
+.mini{background:rgba(0,0,0,.45);border:1px solid rgba(255,184,77,.45)}
+.seg button{border-color:rgba(255,184,77,.45);background:rgba(0,0,0,.35);color:var(--text)}
+.seg button.on{border-color:#ffb84d;box-shadow:0 0 8px rgba(255,120,60,.6)}
+.rule h2{color:#eaffff;text-shadow:0 0 3px #fff,0 0 10px var(--neon2),0 0 24px var(--neon2)}
+.rule p{color:#f3e4cf}
+.cdnum{color:#fff8e6;text-shadow:0 0 3px #fff,0 0 12px var(--amber),0 0 30px var(--amber)}
+.win{color:#fff8e6;text-shadow:0 0 3px #fff,0 0 10px var(--amber),0 0 24px var(--amber)}
+.about h2{color:#eaffff;text-shadow:0 0 8px var(--neon2)}.about a{color:var(--amber)}
+.center.sub,p.center{text-shadow:0 1px 3px #000}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -110,11 +144,11 @@ input[type=checkbox]{width:24px;height:24px;padding:0;flex:none;accent-color:var
 <body>
 <div id="app"></div>
 <div id="toast"></div>
-<script src="backguard.js?v=36"></script>
-<script src="i18n.js?v=36"></script>
-<script src="games.js?v=36"></script>
-<script src="games2.js?v=36"></script>
-<script src="core.js?v=36"></script>
-<script src="battle.js?v=36"></script>
+<script src="backguard.js?v=37"></script>
+<script src="i18n.js?v=37"></script>
+<script src="games.js?v=37"></script>
+<script src="games2.js?v=37"></script>
+<script src="core.js?v=37"></script>
+<script src="battle.js?v=37"></script>
 </body>
 </html>

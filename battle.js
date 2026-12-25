@@ -185,7 +185,7 @@ function updatePick(first) {
   const picks = room.picks || {};
   const done = ps.filter(([id]) => picks[id]).length;
   $('#pickst').innerHTML = `<div class="sub">${T('選んだ人')} ${done}/${ps.length}</div>` +
-    ps.map(([id, p]) => `<div class="pl"><span class="plname">${id === room.admin ? '👑 ' : ''}${h(p.name)}${id === pid ? '<span class="you">' + T('あなた') + '</span>' : ''}</span><span style="font-weight:700;color:${picks[id] ? '#35d07f' : '#9aa3c7'}">${picks[id] ? T('選んだ') + ' ✓' : T('まだ')}</span></div>`).join('');
+    ps.map(([id, p]) => `<div class="pl"><span class="plname">${id === room.admin ? '👑 ' : ''}${h(p.name)}${id === pid ? '<span class="you">' + T('あなた') + '</span>' : ''}</span><span style="font-weight:700;color:${picks[id] ? '#35d07f' : '#dcc7ac'}">${picks[id] ? T('選んだ') + ' ✓' : T('まだ')}</span></div>`).join('');
   const isAdmin = room.admin === pid;
   const adm = $('#pickadm');
   const want = isAdmin ? 'admin' : 'guest';
