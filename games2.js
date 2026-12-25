@@ -154,7 +154,7 @@ function playBurger(stage, round, submit) {
 
   countdown(stage, game, round, () => {
     stage.innerHTML =
-      `<div class="center sub" style="font-size:15px;margin:2px 0"><span id="dots" style="letter-spacing:2px;font-size:16px"></span> ・ ${T('つぎ')} <b id="nx" style="color:#ffcc33"></b></div>` +
+      `<div class="center sub" style="font-size:min(15px,4.17vw);margin:2px 0;white-space:nowrap"><span id="dots" style="letter-spacing:0;font-size:min(14px,3.89vw)"></span> ・ ${T('つぎ')} <b id="nx" style="color:#ffcc33"></b></div>` +
       `<canvas id="pad" style="display:block;width:100%;height:68vh;margin-top:4px;touch-action:none"></canvas>`;
     const cv = stage.querySelector('#pad');
     const dotsEl = stage.querySelector('#dots'), nxEl = stage.querySelector('#nx');
